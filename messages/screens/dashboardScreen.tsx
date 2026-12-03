@@ -1,4 +1,3 @@
-import React from 'react'
 import { useRouter } from 'expo-router'
 
 import Background from '../components/background'
@@ -13,7 +12,7 @@ export default function Dashboard() {
     
     return (
     <Background>
-      <BackButton onPress={router.back} />
+      <BackButton onPress={() => router.back} />
       <Logo />
       <Header text='Let’s start'></Header>
       <Paragraph text='Your amazing app starts here. Open you favorite code editor and start

@@ -1,4 +1,3 @@
-import React from 'react'
 import { TextInput, View, StyleSheet, Text, StyleProp, ReturnKeyTypeOptions, TextStyle } from 'react-native'
 import theme from '@/styles/theme'
 import { colors } from '@/styles/colors'

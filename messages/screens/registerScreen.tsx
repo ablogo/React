@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useRouter } from 'expo-router'
 import { Text, View, StyleSheet, TouchableOpacity } from 'react-native'
 
@@ -64,7 +64,7 @@ export default function RegisterScreen() {
 
   return (
     <Background>
-      <BackButton onPress={router.back} />
+      <BackButton onPress={() => router.back} />
       <Logo />
       <Header text='Create Account'></Header>
       <TextInput

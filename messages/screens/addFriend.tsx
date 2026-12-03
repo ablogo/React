@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Text, StyleSheet, View } from 'react-native'
 
 import Background from '../components/background';
@@ -40,7 +40,6 @@ export default function AddFriendScreen({ count, setCounterFriends, onCloseModal
         }
 
         let result = await addFriend(email, name);
-        console.log('add friend result: ' + result);
 
         if (result) {
             setCounterFriends(count + 1);

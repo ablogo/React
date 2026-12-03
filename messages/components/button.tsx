@@ -1,5 +1,5 @@
 import { colors } from '@/styles/colors';
-import { StyleSheet, View, Pressable, Text, GestureResponderEvent, ViewStyle, StyleProp } from 'react-native';
+import { StyleSheet, Pressable, Text, GestureResponderEvent, ViewStyle, StyleProp } from 'react-native';
 
 type Props = {
   text: string,

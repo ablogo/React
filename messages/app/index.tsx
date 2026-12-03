@@ -1,4 +1,4 @@
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { useSession } from '@/hooks/authContext';
 
 import StartScreen from '@/screens/startScreen';

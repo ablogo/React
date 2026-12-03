@@ -1,8 +1,9 @@
 import { getStorageItem } from "@/hooks/useStorageState";
 import { Friend, Message } from "@/types/types";
 
+const wsURL = process.env.EXPO_PUBLIC_WS_URL;
+
 export default class WebSocketClient {
-    url: string = 'ws://localhost:8080/?token=';
     is_closed: boolean = true;
     socket: WebSocket | undefined;
     messages: Message[] = [];
@@ -18,7 +19,7 @@ export default class WebSocketClient {
     start() {
         try {
             if (this.socket?.readyState !== WebSocket.OPEN) {
-                this.socket = new WebSocket(this.url + getStorageItem('token'));
+                this.socket = new WebSocket(wsURL! + getStorageItem('token'));
                 this.add_listeners();
                 this.is_closed = false;
             }
@@ -35,9 +36,11 @@ export default class WebSocketClient {
         if (event != undefined) {
             const receivedData = JSON.parse(event.data);
             this.messages.push(receivedData);
+
             console.log('Parsed data:', receivedData);
             //console.log('old new message:', this.new_message);
             this.new_message = receivedData;
+            
             //console.log('new new message:', this.new_message);
             if (typeof this.setData === 'function'){
                 this.count += 1;
