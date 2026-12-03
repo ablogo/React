@@ -1,13 +1,16 @@
 import { setStorageItem, getStorageItem } from "@/hooks/useStorageState";
 import { Friend, Message } from "@/types/types";
 
+const authURL = process.env.EXPO_API_URL;
+const chatURL = process.env.EXPO_API_URL;
+
 export async function signIn(email: string, password: string): Promise<boolean> {
   try {
     const formData = new FormData();
     formData.append('username', email);
     formData.append('password', password);
 
-    const response = await fetch("http://127.0.0.1:8000/auth/sign-in", {
+    const response = await fetch(authURL + "/auth/sign-in", {
       method: 'POST',
       body: formData
     });
@@ -33,7 +36,7 @@ export async function signIn(email: string, password: string): Promise<boolean> 
 
 export async function addFriend(email: string, name: string): Promise<boolean> {
   try {
-    const response = await fetch("http://127.0.0.1:8002/chat/add-friend?name=" + name + "&email_friend=" + email, {
+    const response = await fetch(chatURL + "/chat/add-friend?name=" + name + "&email_friend=" + email, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -57,7 +60,7 @@ export async function addFriend(email: string, name: string): Promise<boolean> {
 
 export async function getMessages(): Promise<Message[]> {
   try {
-    const response = await fetch("http://127.0.0.1:8002/chat/get-messages", {
+    const response = await fetch(chatURL + "/chat/get-messages", {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -83,7 +86,7 @@ export async function getMessages(): Promise<Message[]> {
 export async function getContacts(): Promise<Friend[]> {
   try {
 
-    const response = await fetch("http://127.0.0.1:8002/chat/get-contacts", {
+    const response = await fetch(chatURL + "/chat/get-contacts", {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
