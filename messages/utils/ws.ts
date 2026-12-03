@@ -2,7 +2,7 @@ import { getStorageItem } from "@/hooks/useStorageState";
 import { Friend, Message } from "@/types/types";
 
 export default class WebSocketClient {
-    url: string = 'ws://localhost:8080/?token=';
+    url: string = process.env.EXPO_WS_URL;
     is_closed: boolean = true;
     socket: WebSocket | undefined;
     messages: Message[] = [];
