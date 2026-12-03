@@ -52,9 +52,9 @@ function App() {
           </div>
 
         </div>
-        <div className="p-0 overflow-scroll">
-          <table className="w-full mt-4 text-left table-auto min-w-max">
-            <thead>
+        <div className="w-full overflow-auto">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead className='hidden sm:table-header-group'>
               <tr>
                 <th
                   className="p-4 transition-colors cursor-pointer border-y border-slate-200 bg-slate-50 hover:bg-slate-100">
@@ -112,15 +112,15 @@ function App() {
                 </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className='flex flex-col gap-4 sm:table-row-group sm:divide-y sm:divide-gray-200'>
               {products.map((p) => (
-                <tr>
-                  <td className="p-4 border-b border-slate-200">
-                    <div className="flex items-center gap-3 max-w-lg">
+                <tr key={p.id} className='flex flex-col rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:table-row sm:rounded-none sm:border-0 sm:p-0 sm:shadow-none'>
+                  <td className="md:max-w-xs lg:min-w-max p-4 border-b border-slate-200">
+                    <div className="flex items-center gap-3 ">
                       {/* <img src={p.image_url}
                         alt={p.id.toString()} className="relative inline-block h-9 w-9 !rounded-full object-cover object-center" /> */}
                       <div className="flex flex-col">
-                        <p className="text-sm font-semibold text-slate-700 w-[57ch] truncate">
+                        <p className="truncate sm:whitespace-normal sm:overflow-visible sm:text-clip">
                           {'(' + p.id + ') ' + p.name}
                         </p>
                         <span className="flex gap-4 text-sm text-slate-500">

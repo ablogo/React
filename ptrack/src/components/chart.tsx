@@ -107,7 +107,7 @@ const Chart = () => {
     }
     fetchData();
 
-  }, [info1]);
+  }, []);
 
   return (
     <div id="chart" style={{ width: "100%", minWidth: "800px", overflow: "hidden" }}>
