@@ -1,10 +1,10 @@
-import { useRouter } from 'expo-router';
-import React, { useContext, useState, useEffect } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useContext, useState, useEffect } from 'react';
 import { View, Text, FlatList, Image, TouchableOpacity, StyleSheet } from 'react-native';
 
 import { WsClientContext } from '@/hooks/wsContext';
 import { getContacts } from '@/utils/user';
-import { Friend, Message } from '@/types/types';
+import { Friend } from '@/types/types';
 import BackButton from '@/components/backButton';
 import { colors } from '@/styles/colors';
 import CustomModal from '@/components/customModal';
@@ -16,28 +16,33 @@ type Props = {
 };
 
 const ChatListPage = () => {
-    const router = useRouter();
     const ws = useContext(WsClientContext);
     const [contacts, setContacts] = useState<Friend[]>([]);
     const [countFriends, setCounterFriends] = useState(0);
     const [count, setCounter] = useState(ws.count);
     const [isModalVisible, setIsModalVisible] = useState(false);
+    const router = useRouter();
 
-    ws.setData = null;
+    //ws.setData = null;
     ws.setData = setCounter;
 
-    const setNewMessage = () => {
+    function setNewMessage() {
+        console.log("set message function start.")
         if (ws.new_message) {
             let something_change = false;
             let contacts_updated = contacts.map((value, index) => {
+
                 console.log('chat 1: ' + value.email + '  ' + value.last_message);
                 console.log('chat 2: ' + value.email + '  ' + ws.new_message?.message);
-                if (value.email == ws.new_message?.sender && value.last_message != ws.new_message.message) {
+
+                if (value.email == ws.new_message?.sender && value.last_message_time != ws.new_message.created_at) {
                     value.last_message = ws.new_message.message;
                     value.last_message_time = ws.new_message.created_at;
+
                     if (!ws.new_message.already_read) {
                         value.unread_message_counter += 1;
                     }
+                    
                     console.log('chat counter: ' + value.unread_message_counter);
                     something_change = true;
                 }
@@ -72,8 +77,9 @@ const ChatListPage = () => {
         fetchData();
     }, [countFriends]);
 
-    useEffect(setNewMessage,);
-    useEffect(setNewMessage, [count]);
+    useFocusEffect(() => {
+        setNewMessage();
+    },);
 
     const onAddFriend = () => {
         setIsModalVisible(true);
@@ -117,7 +123,7 @@ const ChatListPage = () => {
     return (
         <View style={styles.container}>
             <View style={styles.container1}>
-                <BackButton onPress={router.back} />
+                <BackButton onPress={() => router.back} />
                 <AddFriendButton onPress={onAddFriend} />
             </View>
             <FlatList

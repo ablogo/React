@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useRouter } from 'expo-router'
 import { Text, TextInput, StyleSheet } from 'react-native'
 
@@ -25,7 +25,7 @@ export default function ResetPasswordScreen() {
     
     return (
     <Background>
-      <BackButton onPress={router.back} />
+      <BackButton onPress={() => router.back} />
       <Logo />
       <Header text='Restore Password'></Header>
       <TextInput

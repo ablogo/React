@@ -1,4 +1,3 @@
-import React from 'react';
 import { ImageBackground, StyleSheet, KeyboardAvoidingView } from 'react-native';
 import theme from '@/styles/theme';
 import { colors } from '@/styles/colors';

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useRouter } from 'expo-router'
 import { Text, TouchableOpacity, StyleSheet, View } from 'react-native'
 
@@ -54,7 +54,7 @@ export default function LoginScreen() {
 
   return (
     <Background>
-      <BackButton onPress={router.back} />
+      <BackButton onPress={() => router.back} />
       <Logo />
       <Header text='Welcome back.'></Header>
       <Text style={styles.error}>{error_login}</Text>

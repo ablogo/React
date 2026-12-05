@@ -1,8 +1,8 @@
 import { setStorageItem, getStorageItem } from "@/hooks/useStorageState";
 import { Friend, Message } from "@/types/types";
 
-const authURL = process.env.EXPO_API_URL;
-const chatURL = process.env.EXPO_API_URL;
+const authURL = process.env.EXPO_PUBLIC_API_URL;
+const chatURL = process.env.EXPO_PUBLIC_API_CHAT_URL;
 
 export async function signIn(email: string, password: string): Promise<boolean> {
   try {
