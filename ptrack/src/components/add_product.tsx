@@ -24,6 +24,7 @@ export function AddProduct() {
                 lowest_price: 0,
                 is_tracked: true,
                 tag_id: newProduct.tag_id,
+                image_url: '',
             };
             let result = await createProduct(p)
             if (result){
