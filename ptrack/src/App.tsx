@@ -21,8 +21,12 @@ function App() {
       let p1 = products.map(p => p.id == product_id ? { ...p, is_tracked: !p.is_tracked } : p);
       setProducts(p1);
     }
-    
   };
+
+  const currencyFormatter = new Intl.NumberFormat('es-MX', {
+    style: 'currency',
+    currency: 'MXN',
+  });
 
   return (
     <>
@@ -138,18 +142,18 @@ function App() {
                     <div className="w-max">
                       <div
                         className="relative grid items-center px-2 py-1 font-sans text-xs font-bold text-green-900 uppercase rounded-md select-none whitespace-nowrap bg-green-500/20">
-                        <span className="">{p.current_price}</span>
+                        <span className="">{currencyFormatter.format(p.current_price)}</span>
                       </div>
                     </div>
                   </td>
                   <td className="p-4 border-b border-slate-200">
                     <p className="text-sm text-slate-500">
-                      {p.initial_price}
+                      {currencyFormatter.format(p.initial_price)}
                     </p>
                   </td>
                   <td className="p-4 border-b border-slate-200">
                     <p className="text-sm text-slate-500">
-                      {p.lowest_price}
+                      {currencyFormatter.format(p.lowest_price)}
                     </p>
                   </td>
                   <td className="p-4 border-b border-slate-200">

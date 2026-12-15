@@ -107,7 +107,7 @@ export async function getProductChartInfo(product_id: string): Promise<ChartInfo
 
 export async function createProduct(product: Product): Promise<boolean> {
   try {
-    const response = await fetch(apiUrl + "/products", {
+    const response = await fetch(apiUrl + "/product", {
       method: 'POST',
       body: JSON.stringify(product),
       headers: {
@@ -115,8 +115,6 @@ export async function createProduct(product: Product): Promise<boolean> {
         'Accept': 'application/json'
       }
     });
-
-    console.log("user service: " + response.ok);
 
     if (!response.ok) {
       console.error(response.status + ' ' + response.statusText);
@@ -147,7 +145,6 @@ export async function updateProduct(product: Product): Promise<boolean> {
     });
 
     if (!response.ok) {
-      console.error(response.status + ' ' + response.statusText);
       return false;
     }
 
@@ -165,8 +162,6 @@ export async function changeTrackedState(id: number): Promise<boolean> {
     const response = await fetch(apiUrl + "/product/tracked/" + id, {
       method: 'PUT',
     });
-
-    console.log("user service: " + response.ok);
 
     if (response.ok) return true;
     else return false;
