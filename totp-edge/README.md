@@ -1,6 +1,6 @@
 # 2FA codes browser extension
 ------------------------------
-This extension saves your 2FA accounts and generates the codes every 30 seconds to authenticate, using the most common SHA algorithm (SHA-1), it works in most chromium-based browsers.
+This extension saves 2FA accounts and generates the codes every 30 seconds to authenticate, using the most common SHA algorithm (SHA-1), it works in most chromium-based browsers.
 
 # How to use it
 -----------------
@@ -9,15 +9,15 @@ This extension saves your 2FA accounts and generates the codes every 30 seconds 
    npm install
    ```
 
-2. Build the project
+2. Build the project or download the last release from the repository.
    ```bash
    npm run build
    ```
 
-3. Install in the browser (apply for Edge, but in other browsers like Chrome or Opera it must be something similar)
+3. Install it in the browser (apply for Edge, but in other browsers like Chrome or Opera it must be something similar)
    
-   * Unzip the extension folder onto your computer.
+   * Use the 'dist' folder created on the previous step or unzip the file download on the previos step on a route on your computer.
    * Type edge://extensions in the address bar and press Enter.
    * Turn on Developer mode
-   * Click Load unpacked and choose the unzipped folder containing manifest.json
-   * Detail instructions for Edge browser https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading
+   * Click on 'Load unpacked' and choose the unzipped folder containing manifest.json
+   * Detailed instructions https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading
