@@ -51,7 +51,9 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          working_directory: ./${{inputs.project_name}}
           tag_name: ${{ inputs.release_tag }}
+          overwrite_files: true
           name: "${{ inputs.project_name }} - ${{ inputs.release_tag }}"
           files: ./dist.zip
           generate_release_notes: true
