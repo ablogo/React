@@ -3,17 +3,18 @@ name: Build and Release totp-edge App
 on:
   workflow_dispatch:
     inputs:
-      project_path:
+      project_name:
         description: 'What project should be deployed?'
         required: true
         type: choice
         default: ''
         options:
-          - ./totp-edge
-          - ./ptrack
-  push:
-    tags:
-      - "v*"
+          - totp-edge
+          - ptrack
+      release_tag:
+        description: 'Release tag (e.g., app-v1.0.0)'
+        required: true
+        type: string
 
 permissions:
   contents: write # Required to create releases and upload assets
@@ -23,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ./${{inputs.project_path}}
+        working-directory: ./${{inputs.project_name}}
 
     steps:
       - name: Checkout repository
@@ -34,7 +35,7 @@ jobs:
         with:
           node-version: 24.24.0
           cache: "npm"
-          cache-dependency-path: '${{inputs.project_path}}/package-lock.json'
+          cache-dependency-path: './${{inputs.project_name}}/package-lock.json'
 
       - name: Install dependencies
         run: npm ci
@@ -48,5 +49,7 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ inputs.release_tag }}
+          name: "${{ inputs.project_name }} - ${{ inputs.release_tag }}"
           files: dist.zip
           generate_release_notes: true
