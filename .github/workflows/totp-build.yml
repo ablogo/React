@@ -3,7 +3,7 @@ name: Build and Release totp-edge App
 on:
   workflow_dispatch:
     inputs:
-      deploy_project:
+      project_path:
         description: 'What project should be deployed?'
         required: true
         type: choice
@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: inputs.deploy_project
+        working-directory: ./${{inputs.project_path}}
 
     steps:
       - name: Checkout repository
@@ -34,7 +34,7 @@ jobs:
         with:
           node-version: 24.24.0
           cache: "npm"
-          cache-dependency-path: '${{inputs.deploy_project}}/package-lock.json'
+          cache-dependency-path: '${{inputs.project_path}}/package-lock.json'
 
       - name: Install dependencies
         run: npm ci
