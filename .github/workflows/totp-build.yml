@@ -51,5 +51,5 @@ jobs:
         with:
           tag_name: ${{ inputs.release_tag }}
           name: "${{ inputs.project_name }} - ${{ inputs.release_tag }}"
-          files: dist.zip
+          files: ./dist.zip
           generate_release_notes: true
